@@ -8,7 +8,7 @@ function createFileTransaction() {
             if (err) console.log('failed appending transaction '+i+err.message)})
 }
 createFileTransaction()
-function createReadStream() {
+function createReadWriteStream() {
     let stream = fs.createReadStream('transactions.txt',{highWaterMark:64});
     let nbChunks=0
     let nbBytes=0
@@ -21,5 +21,7 @@ function createReadStream() {
     stream.on('end', () => {
         console.log(`File reading completed\n. Total chunks: ${nbChunks}\n Total bytes processed: ${nbBytes}`);
     });
+    const writable = fs.createWriteStream('transactions_backup.txt');
+    stream.pipe(writable);
 }
-createReadStream()
+createReadWriteStream()
